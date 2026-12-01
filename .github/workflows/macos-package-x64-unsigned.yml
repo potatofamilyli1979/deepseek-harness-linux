@@ -75,10 +75,10 @@ jobs:
           df -h /
 
       - name: Check packaging configuration and toolchain
-        run: pnpm run package:mac:x64:unsigned --check
+        run: pnpm run package:desktop:mac:x64:unsigned --check
 
       - name: Build unsigned Intel DMG
-        run: pnpm run package:mac:x64:unsigned
+        run: pnpm run package:desktop:mac:x64:unsigned
 
       # The packaged runtime smoke runs after electron-builder; keep the DMG it already
       # produced even when a slow-runner Office conversion times out.
