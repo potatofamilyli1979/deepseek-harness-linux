@@ -129,7 +129,8 @@ describe('desktop auto-update environment', () => {
       binaryKeyPrefix: 'dsh-desk/bin/win-x64',
     })
     expect(() => desktopUpdateMetadataFilename('not-semver', 'darwin')).toThrow(/invalid Desktop version/u)
-    expect(desktopUpdateMetadataFilename('1.2.3', 'linux')).toBe('nightly-linux.yml')
+    expect(desktopUpdateMetadataFilename('1.2.3', 'linux')).toBe('stable-linux.yml')
+    expect(desktopUpdateMetadataFilename('1.2.3', 'linux', 'nightly')).toBe('nightly-linux.yml')
     expect(() => desktopUpdateMetadataFilename('1.2.3', 'aix')).toThrow(/unsupported metadata platform/u)
   })
 })
