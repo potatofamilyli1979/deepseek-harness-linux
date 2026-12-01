@@ -13,7 +13,9 @@ import { createPluginProfile } from '../src/project-manager.ts'
 import type { DesktopRuntimeDescriptor } from '../src/runtime-tree.ts'
 
 /** Cold LibreOffice starts can exceed the product's 60 s default on slow build hosts. */
-const OFFICE_CONVERSION_TIMEOUT_MS = 180_000
+const configuredOfficeTimeout = Number(process.env.DSH_DESKTOP_OFFICE_TIMEOUT_MS)
+const OFFICE_CONVERSION_TIMEOUT_MS = Number.isSafeInteger(configuredOfficeTimeout) && configuredOfficeTimeout > 0
+  ? configuredOfficeTimeout : 180_000
 /** Outlive the conversion deadline so its timeout, not an aborted request, reports the failure. */
 const OFFICE_REQUEST_TIMEOUT_MS = OFFICE_CONVERSION_TIMEOUT_MS + 60_000
 const OFFICE_SKILLS = ['office']

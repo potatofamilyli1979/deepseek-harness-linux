@@ -26,6 +26,8 @@ jobs:
         shell: bash
     env:
       DSH_TELEMETRY_DISABLED: '1'
+      # Intel runners are slower than the Linux build hosts; keep the Office smoke from timing out.
+      DSH_DESKTOP_OFFICE_TIMEOUT_MS: '600000'
     steps:
       - uses: actions/checkout@v7.0.1
         with:
